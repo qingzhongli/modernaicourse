@@ -136,6 +136,19 @@ def _():
     | $\hat{p}_i = \sigma(\mathbf{w}^\top \mathbf{x}_i + b)$ | Predicted probability that sample $i$ is a dog | Model's confidence the photo is a dog |
 
     When the true label is dog ($y_i = 1$), only the $\log(\hat{p}_i)$ term is active, penalizing low confidence. When the true label is cat ($y_i = 0$), only the $\log(1 - \hat{p}_i)$ term is active, penalizing high confidence. SGD adjusts $\mathbf{w}$ and $b$ to minimize $\mathcal{L}$.
+
+
+    当真实标签为狗（$y_i = 1$）时，只有 $\log(\hat{p}_i)$ 项生效，对**低置信度**施加惩罚；当真实标签为猫（$y_i = 0$）时，只有 $\log(1 - \hat{p}_i)$ 项生效，惩罚**高置信度**。随机梯度下降（SGD）会调整权重 $\mathbf{w}$ 和偏置 $b$ ，以最小化损失函数 $\mathcal{L}$ 。
+
+    ### 解读
+
+    - $\hat{p}_i$：模型预测该样本为**狗**的概率
+
+    1. $y_i=1$（真实是狗）：希望 $\hat{p}_i$ 尽量接近 1；若 $\hat{p}_i$ 很小（低置信），\(\log(\hat p_i)\) 会变成很大负数，损失变大，受到惩罚。
+    2. $y_i=0$（真实是猫）：希望 $\hat{p}_i$ 尽量接近 0；若 $\hat{p}_i$ 很大（模型错误地对 “狗” 给出高置信度），\(\log(1-\hat p_i)\) 会变成很大负数，损失变大，受到惩罚。
+
+    > `penalizing high confidence`，是**惩罚模型把猫错判成狗的高置信预测**，不是惩罚对猫的高置信。
+
     """)
     return
 
